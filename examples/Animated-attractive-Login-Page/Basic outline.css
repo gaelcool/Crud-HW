@@ -1,0 +1,197 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+section {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+}
+
+section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('bg.jpg');
+  background-size: cover;
+  background-position: center;
+  animation: animateBg 5s linear infinite;
+  z-index: -1;
+}
+
+
+@keyframes animateBg {
+  0% {
+    filter: grayscale(0%) brightness(.6);
+  }
+  50% {
+    filter: grayscale(80%) brightness(.5);
+  }
+  60% {
+    filter: grayscale(50%) brightness(.3);
+  }
+}
+
+body {
+  background: #f3f4f8;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: rgba(255,255,255,0.1);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  overflow: hidden;
+  width: 800px;
+  max-width: 95vw;
+  height: 450px;
+  margin: auto;
+}
+
+.login-left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.login-right {
+flex: 1;
+background: url('B3.jpg') no-repeat center center;
+background-size: cover;
+display: flex;
+justify-content: center;
+align-items: center;
+filter: none !important; 
+animation: none !important; 
+}
+
+h2{
+  font-size: 2em;
+  color: #fff;
+  text-align: center;
+}
+
+
+.input-box label{
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  transform: translateY(-50%);
+  font-size: 1em;
+  color: #fff;
+  pointer-events: none;
+  transition: .5s;
+  padding: 2 9px;
+}
+
+.input-box input:focus~label,
+.input-box input:valid~label{
+  top: -12px;
+  font-size: 0.85em;
+  padding: 0 4px;
+}
+
+
+.input-box{
+  position: relative;
+  width: 310px;
+  margin: 30px 0;
+  border-bottom: 3px solid #fff;
+}
+
+.input-box input{
+  width: 100%;
+  height: 50px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.8em;
+  color: #fff;
+  padding: 18px 35px 0 5px;
+}
+
+.validation-box {
+  position: absolute;
+  right: -170px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 150px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff;
+  color: #000;
+  font-size: 0.9em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  display: none;
+  z-index: 2;
+}
+
+.validation-box.invalid {
+  background: #ffdddd;
+  color: #a00;
+  border: 2px solid #a00;
+  display: block;
+}
+
+.validation-box.valid {
+  background: #ddffdd;
+  color: #080;
+  border: 2px solid #080;
+  display: block;
+}
+
+.input-box .icon{
+  position: absolute;
+  right: 8px;
+  color: #fff;
+  font-size: 1.2em;
+  line-height: 57px;
+}
+
+
+button{
+  width: 100%;
+  height: 40px;
+  background: #fff;
+  border: none;
+  outline: none;
+  border-radius: 40px;
+  cursor: pointer;
+  font-size: 1em;
+  color: #000;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .login-container {
+    flex-direction: column;
+    width: 95vw;
+    height: auto;
+  }
+  .login-left, .login-right {
+    width: 100%;
+    height: 225px;
+    padding: 25px;
+    filter: none !important;
+  }
+
+}

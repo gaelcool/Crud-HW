@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+  <section>
+    <div class="login-container">
+      <div class="login-left">
+        <div class="login-box">
+          <form action="index.html">
+            <h2>Crear cuenta</h2>
+
+            <div class="input-box">
+              <span class="icon"><ion-icon name="person"></ion-icon></span>
+              <input type="text" id="fullname" required />
+              <label>Nombre completo</label>
+              <div class="validation-box"></div>
+            </div>
+
+            <div class="input-box">
+              <span class="icon"><ion-icon name="mail"></ion-icon></span>
+              <input type="email" id="email" required />
+              <label>Email</label>
+              <div class="validation-box"></div>
+            </div>
+
+            <div class="input-box">
+              <span class="icon"><ion-icon name="happy"></ion-icon></span>
+              <input type="text" id="passtime" required />
+              <label>Pasa tiempo favorito</label>
+              <div class="validation-box"></div>
+            </div>
+
+            <div class="input-box">
+              <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+              <input type="password" id="password" required />
+              <label>Contraseña</label>
+              <div class="validation-box"></div>
+            </div>
+
+            <button type="submit">Registrarse</button>
+
+            <div class="register-link">
+              <p>¿Ya tienes una cuenta? <a href="index.html">Inicia sesión</a></p>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="login-right">
+        <!-- Image placeholder -->
+      </div>
+    </div>
+  </section>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,52 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Registro</title>
-  <link rel="stylesheet" href="/css/style.css" />
+  <title>Registro - RegistryWDesign</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <section>
     <div class="login-container">
       <div class="login-left">
         <div class="login-box">
-          <!-- Link to desired atribution defining script -->
+          <!-- ========================================
+               FORMULARIO DE REGISTRO - RegistryWDesign
+               ========================================
+               
+               Este formulario envía datos a php/registrar.php
+               
+               IMPORTANTE: Los nombres de los campos (name="...") 
+               DEBEN coincidir exactamente con lo que espera el PHP
+               
+               action="php/registrar.php" = A dónde se envían los datos
+               method="POST" = Cómo se envían (POST es más seguro que GET)
+          -->
           <form action="php/registrar.php" method="POST"> 
-            <h2>¡Bienvenido!</h2>
-<!-- Just make sure the names coincide, they ARE case sensitive! -->
+            <h2>🌙 ¡Bienvenido!</h2>
+            <p style="text-align: center; color: #aaa; margin-bottom: 20px;">
+              Crea tu cuenta en RegistryWDesign
+            </p>
             
+<!-- CAMPO 1: Nombre -->
 <div class="input-box">
-<input type="text" name="nombre" pattern="[A-ZÁÉÍÓÚ]+" title="Usa solo mayúsculas" required>
+<!-- name="nombre" = Este valor llega a $_POST['nombre'] en PHP -->
+<input type="text" name="nombre" pattern="[A-ZÁÉÍÓÚÑ ]+" title="Usa solo mayúsculas" required>
 <label>Nombre</label>
- </div>
+</div>
 
+<!-- CAMPO 2: Apellidos -->
 <div class="input-box">
+<!-- name="apellidos" = Este valor llega a $_POST['apellidos'] en PHP -->
 <input type="text" name="apellidos" pattern="[A-ZÁÉÍÓÚÑ ]+" title="Usa solo mayúsculas" required>
 <label>Apellidos</label>
 </div>
 
-
+<!-- CAMPO 3: Correo Electrónico -->
 <div class="input-box">
+<!-- name="correo" = Este valor llega a $_POST['correo'] en PHP -->
+<!-- type="email" = Validación HTML5 automática de email -->
 <input type="email" name="correo" required>
 <label>Correo electrónico</label>
 </div>
 
-
+<!-- CAMPO 4: Usuario -->
 <div class="input-box">
 <input type="text" name="usuario" minlength="3" maxlength="20" required>
 <label>Usuario</label>
 </div>
-
 
 <div class="input-box">
 <input type="password" name="clave" minlength="6" required>
 <label>Contraseña</label>
 </div>
 
-
+<!-- CAMPO 6: Teléfono -->
 <div class="input-box">
-<input type="tel" name="telefono" pattern="[0-8]{8}" title="8 dígitos" required>
+<!-- name="telefono" = Este valor llega a $_POST['telefono'] en PHP -->
+<!-- pattern="[0-9]{8}" = Validación HTML5: exactamente 8 dígitos -->
+<input type="tel" name="telefono" pattern="[0-9]{8}" title="8 dígitos" required>
 <label>Teléfono</label>
 </div>
 

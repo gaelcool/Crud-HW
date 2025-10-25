@@ -1,0 +1,73 @@
+<!-- BASIC register page that inserts the defined variables from registar.php over to the pruebas bds table -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Dependencies and basic compatibility -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de conexiones</title>
+    <!-- JS script is NOT necesarry rn -->
+   <link rel="stylesheet" href="styles.css">
+    </head>
+    <!-- Register -->
+     <body>     
+         <h1>Bienvenido al registro</h1>
+         <!-- Sends items to where register.php points to and calls js validation function -->
+        <form action="registrar.php" method="post" class="form-register" onsubmit="">
+            <h2 class="form_title">Crea una cuenta :P</h2>
+            <div id="popup" class="popup hidden">
+            <span id="popupIcon"></span>
+            <p id="popupMessage"></p>
+            </div>
+            <div class="container-inputs">
+                <!-- Assigns appropriate table keys to their columns For that we need that php to define these variables -->
+                <input type="text" name="nombre" placeholder="Nombre completo" class="input-100" id="nombre">
+                <input type="text" name="apellidos" placeholder="Apellidos" class="input-100" id="apellidos">
+                <input type="email" name="correo" placeholder="Correo" class="input-48" id="correo">
+                <input type="text" name="usuario" placeholder="Usuario" class="input-48 " id="usuario">
+                <input type="password" name="clave" placeholder="Contraseña" class="input-48" id="clave">
+                <input type="text" name="telefono" placeholder="Telèfono" class="input-48" id="telefono">
+                <input type="submit" value="registrar" class="btn-enviar">
+                <p class="text-form">¿Ya tienes una cuenta? <a href="login.html">Ingresa aqui</a></p>
+            </div>  
+        </form>
+    
+      
+     </body>
+     <script>
+document.getElementById('registerForm').addEventListener('submit', async function(e) {
+  e.preventDefault(); // prevent page reload
+
+  const formData = new FormData(this);
+
+  try {
+    const response = await fetch('registrar.php', {
+      method: 'POST',
+      body: formData
+    });
+
+    const result = await response.json();
+    showPopup(result.success, result.message);
+  } catch (error) {
+    showPopup(false, 'Error de conexión con el servidor');
+  }
+});
+
+function showPopup(success, message) {
+  const popup = document.getElementById('popup');
+  const icon = document.getElementById('popupIcon');
+  const text = document.getElementById('popupMessage');
+
+  popup.classList.remove('hidden', 'success', 'error');
+  popup.classList.add(success ? 'success' : 'error');
+  icon.textContent = success ? '✅' : '❌';
+  text.textContent = message;
+
+  setTimeout(() => {
+    popup.classList.add('hidden');
+  }, 3000);
+}
+</script>
+
+</html>
